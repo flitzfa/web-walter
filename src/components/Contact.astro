@@ -25,7 +25,7 @@ import { isValidEmail, isValidExternalUrl, site } from '../content/site';
       </div>
     </div>
     <div class="contact__bottom">
-      <p>© {new Date().getFullYear()} {site.artist.name}</p>
+      <p>© <span data-current-year>{new Date().getFullYear()}</span> {site.artist.name}</p>
       {site.socials.some((social) => isValidExternalUrl(social.href)) ? (
         <nav aria-label="Redes sociales">
           {site.socials.filter((social) => isValidExternalUrl(social.href)).map((social) => (
@@ -52,3 +52,10 @@ import { isValidEmail, isValidExternalUrl, site } from '../content/site';
     </div>
   </div>
 </footer>
+
+<script>
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll('[data-current-year]').forEach((el) => {
+    el.textContent = currentYear;
+  });
+</script>
